@@ -306,11 +306,13 @@ for d in DIRS:
     for f in d.rglob("*.mp3"):
         index.setdefault(nkey(f.name), str(f))
 amap, missing = {}, []
+# مقاطع ملفها على الجهاز باسم مختلف عن اسمها على القناة: رقم الرسالة ← مسار الملف
+extra = json.loads((SITE / "tools" / "audio_files.json").read_text(encoding="utf-8"))
 for m in msgs:
     parts = [x.strip() for x in m["t"].split("||") if x.strip()]
     found = []
     for n in parts:
-        p = m["file"] if m.get("file") and len(parts) == 1 and Path(m["file"]).exists() else todo[m["id"]]["file"] if m["id"] in todo and len(parts) == 1 and Path(todo[m["id"]]["file"]).exists() else index.get(nkey(n))
+        p = extra[str(m["id"])] if str(m["id"]) in extra and len(parts) == 1 and Path(extra[str(m["id"])]).exists() else m["file"] if m.get("file") and len(parts) == 1 and Path(m["file"]).exists() else todo[m["id"]]["file"] if m["id"] in todo and len(parts) == 1 and Path(todo[m["id"]]["file"]).exists() else index.get(nkey(n))
         if p:
             found.append(p)
     if found and len(found) == len(parts):
