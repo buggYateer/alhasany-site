@@ -23,7 +23,7 @@ test("every page answers and has a title", async ({ page }) => {
 test("home: sections, weekly sheikhs, series and speakers", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  for (const t of ["التلاوات", "الدروس", "خطب الجمعة", "دروس الأسبوع", "آخر المستجدات", "السلاسل"]) await expect(page.getByText(t).first()).toBeVisible();
+  for (const t of ["التلاوات", "الدروس", "خطب الجمعة", "دروس الأسبوع", "جديد الموقع", "السلاسل"]) await expect(page.getByText(t).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /عبدالله محمود/ }).first()).toBeVisible();
 });
 

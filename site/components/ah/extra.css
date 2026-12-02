@@ -31,3 +31,12 @@ html[dir="ltr"] .lp-ep.next small::after{content:" →"}
 
 /* The mobile header is 58px tall: keep the sheikh-page tabs flush under it (no see-through gap) */
 @media (max-width:600px){.side{top:58px}}
+
+/* Covers and sheikh cards: no geometric patterns — a tone gradient and one faint sound-wave icon */
+.cover[class*=pat],.sh-card{background-image:none!important}
+.cover.t1,.sh-card.t1{background:linear-gradient(140deg,#3b5290 0%,#1c2747 55%,#121a30 100%)!important}
+.cover.t2,.sh-card.t2{background:linear-gradient(140deg,#2a7f8a 0%,#14434c 55%,#0c2a30 100%)!important}
+.cover.t3,.sh-card.t3{background:linear-gradient(140deg,#7d3a52 0%,#45192a 55%,#2a0f19 100%)!important}
+.cover.t4,.sh-card.t4{background:linear-gradient(140deg,#43805a 0%,#1f4a2c 55%,#12291a 100%)!important}
+.cv-icon{opacity:.16}
+.sh-card::after{content:"graphic_eq";font-family:"Material Symbols Rounded","Material Symbols Outlined";left:-6px;bottom:-14px;font-size:96px;line-height:1;color:var(--gold);opacity:.14}
