@@ -28,3 +28,6 @@ html[dir="ltr"] .lp-ep.next small::after{content:" →"}
 .lp-all{display:flex;align-items:center;justify-content:center;margin-top:16px;padding:13px 20px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:16px}
 .lp-all:hover{background:var(--gold);color:var(--navy-d)}
 @media (max-width:600px){.lp-eps{grid-template-columns:1fr}.lp-ep.next{text-align:start}.lp-eps > span:empty{display:none}}
+
+/* The mobile header is 58px tall: keep the sheikh-page tabs flush under it (no see-through gap) */
+@media (max-width:600px){.side{top:58px}}
