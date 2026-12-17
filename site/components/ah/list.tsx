@@ -10,6 +10,7 @@ import type { Item } from "@/lib/library";
 import { readStored } from "@/lib/use-stored";
 import { parseDur } from "@/lib/text";
 import { LessonCover } from "./cover";
+import { navStart } from "./nav-progress";
 
 export const useS = () => strings(useLocale());
 
@@ -52,7 +53,7 @@ export function Row({ it, queue, sheikh, kind }: { it: Item; queue: Item[]; shei
       data-id={it.id}
       onClick={(e) => {
         // the play button plays; the rest of the row opens the clip's page
-        if (!(e.target as HTMLElement).closest("a, button")) router.push(`/l/${it.id}`);
+        if (!(e.target as HTMLElement).closest("a, button")) { navStart(); router.push(`/l/${it.id}`); }
       }}
     >
       <button className="play" disabled={!it.p} title={it.p ? undefined : S.tgOnly} aria-label={`${S.play} ${it.t}`} onClick={play}>

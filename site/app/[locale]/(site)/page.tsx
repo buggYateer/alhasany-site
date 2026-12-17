@@ -21,7 +21,7 @@ export default async function Home() {
   const feature = lk.item(latest);
   const main = site.sheikhs.filter((s) => s.main);
   const rest = site.sheikhs.filter((s) => !s.main);
-  const tilawat = lk.items(all.filter((i) => L(i).k === "tilawa" && !lk.inCollection.has(i)).slice(0, 3));
+  const tilawat = lk.items(all.filter((i) => L(i).k === "tilawa" && !lk.inCollection.has(i)).slice(0, 6));
   const featured = lk.items(site.featured.slice(0, 8));
   const latestCards = lk.items(all.slice(0, 4));
   const popular = lk.items(popularPicks(lk, await currentWeek()));
@@ -45,7 +45,7 @@ export default async function Home() {
         </nav>
       </section>
       <div className="duo2">
-        <section className="duo2-ti">
+        <section className={`duo2-ti${feature.yt ? " tall" : ""}`}>
           <SecH t={S.latestTilawat} id="tilawat" more="/tilawat" S={S} />
           <List items={tilawat} sheikh />
         </section>

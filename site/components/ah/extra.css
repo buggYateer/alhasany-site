@@ -78,3 +78,17 @@ html[dir="ltr"] .lp-ep.next small::after{content:" →"}
 @media (max-width:600px){.cp-btn{width:54px;height:54px}.cp-btn svg{width:26px;height:26px}}
 /* the home «latest lesson» card shows its video */
 .feature .yt-box{position:relative;z-index:1;border-radius:14px;box-shadow:0 0 0 1px rgba(207,166,74,.35)}
+
+/* gold loading bar at the top (from the start edge: right in Arabic) */
+.nav-prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:2000;pointer-events:none}
+.nav-prog i{display:block;height:100%;width:0;background:linear-gradient(to left,var(--gold),#f3dc9a);box-shadow:0 0 10px rgba(207,166,74,.75);border-radius:0 0 2px 2px}
+html[dir="ltr"] .nav-prog i{background:linear-gradient(to right,var(--gold),#f3dc9a)}
+.nav-prog.boot i,.nav-prog.run i{animation:navRun 6s cubic-bezier(.08,.8,.2,1) forwards}
+.nav-prog.done i{width:100%;opacity:0;transition:width .22s ease-out,opacity .3s ease .25s}
+.nav-prog.idle{display:none}
+@keyframes navRun{0%{width:0}12%{width:45%}100%{width:88%}}
+@media (prefers-reduced-motion:reduce){.nav-prog.boot i,.nav-prog.run i{animation-duration:.01s}}
+
+/* home: 3 latest tilawat, 6 next to a «latest lesson» card that shows a video (wide screens) */
+.duo2-ti .row:nth-child(n+4){display:none}
+@media (min-width:861px){.duo2-ti.tall .row:nth-child(n+4){display:flex}}

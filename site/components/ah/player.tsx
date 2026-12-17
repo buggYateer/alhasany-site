@@ -7,6 +7,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { fmtTime } from "@/lib/text";
 import { KIND_ICON, TG_PATH, toneClass } from "@/lib/ah";
 import { LessonCover } from "./cover";
+import { navStart } from "./nav-progress";
 import { useS } from "./list";
 import { withLocale } from "./page-head";
 import { useLocale } from "next-intl";
@@ -114,6 +115,7 @@ export function AhPlayer() {
     if (!p.expanded || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     e.stopPropagation();
+    navStart();
     if (history.state?.pl) router.replace(href);
     else router.push(href);
     setLeaving(true);

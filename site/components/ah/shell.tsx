@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { strings, TG_PATH } from "@/lib/ah";
 import { canInstall, doInstall, subscribeInstall } from "./install";
+import { NAV_DONE, NavProgress, navStart } from "./nav-progress";
 
 export type Cat = { href: string; icon: string; t: string; n: number };
 export type DrawerCounts = { all: number; main: number; series: number; others: number };
@@ -140,6 +141,7 @@ export function Shell({ cats, counts, channel }: { cats: Cat[]; counts: DrawerCo
 
   return (
     <>
+      <NavProgress />
       <header className="top">
         <div className="wrap">
           <button ref={menuBtn} className="menu-btn" id="menuBtn" aria-label={S.menu} aria-expanded={open && !closing} aria-controls="drawer" onClick={() => menu(true)}>
@@ -149,7 +151,22 @@ export function Shell({ cats, counts, channel }: { cats: Cat[]; counts: DrawerCo
               <rect x="3" y="16.3" width="18" height="2.2" rx="1.1" />
             </svg>
           </button>
-          <a className="brand" href={locale === "ar" ? "/" : `/${locale}`} target="_self" title={S.refresh}>
+          <a
+            className="brand"
+            href={locale === "ar" ? "/" : `/${locale}`}
+            title={S.refresh}
+            onClick={(e) => {
+              // refresh without a white flash: fetch the home page again in place, with the top bar
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+              e.preventDefault();
+              navStart();
+              scrollTo({ top: 0, behavior: "smooth" });
+              if (pathname === "/") {
+                router.refresh();
+                setTimeout(() => dispatchEvent(new Event(NAV_DONE)), 600);
+              } else router.push("/");
+            }}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-mark.svg?v=2" alt="" />
             <span>{S.siteName}</span>
