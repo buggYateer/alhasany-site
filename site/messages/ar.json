@@ -266,6 +266,7 @@
     "fieldSheikh": "الشيخ",
     "fieldKind": "النوع",
     "fieldDate": "التاريخ الهجري (يوم-شهر-سنة)",
+    "fieldYoutube": "لينك فيديو يوتيوب (اختياري)",
     "fieldSeries": "السلسلة",
     "noSeries": "— من غير سلسلة —",
     "hidden": "مخفي من الموقع",

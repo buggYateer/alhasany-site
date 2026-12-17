@@ -22,6 +22,7 @@ export const lessonSchema = z.object({
   p: z.number().int().default(0), // number of audio parts available (0 = Telegram only)
   n: z.number().int().optional(), // number inside a series
   v: z.number().int().optional(), // Telegram views
+  yt: z.string().optional(), // YouTube video id (shown as an embedded player on the lesson page)
 });
 export type Lesson = z.infer<typeof lessonSchema>;
 
@@ -70,6 +71,7 @@ export const overridesSchema = z.object({
         sec: z.string().optional(),
         d: z.string().optional(),
         p: z.number().int().optional(), // audio uploaded from the dashboard
+        yt: z.string().optional(), // YouTube video id
       }),
     )
     .default({}),

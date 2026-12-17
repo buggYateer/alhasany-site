@@ -33,7 +33,7 @@ export function applyOverrides(source: Library, o: Overrides): Site {
       for (const c of lib.collections) c.ids = c.ids.filter((x) => x !== id);
       continue;
     }
-    for (const f of ["t", "s", "k", "h", "d", "p"] as const) {
+    for (const f of ["t", "s", "k", "h", "d", "p", "yt"] as const) {
       const v = e[f];
       if (v !== undefined && v !== "") (L as Record<string, unknown>)[f] = v;
     }

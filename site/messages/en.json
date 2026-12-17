@@ -266,6 +266,7 @@
     "fieldSheikh": "Sheikh",
     "fieldKind": "Type",
     "fieldDate": "Hijri date (day-month-year)",
+    "fieldYoutube": "YouTube video link (optional)",
     "fieldSeries": "Series",
     "noSeries": "— No series —",
     "hidden": "Hidden from the site",

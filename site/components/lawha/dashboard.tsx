@@ -16,7 +16,7 @@ import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
 import type { Kind, Lesson, Overrides } from "@/lib/storage/types";
 import { norm } from "@/lib/text";
-import { cn } from "@/lib/utils";
+import { cn, youtubeId } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
@@ -103,7 +103,7 @@ export function Dashboard({ logo }: { logo: React.ReactNode }) {
       const base = data!.lessons[id] ?? (ov!.add[id] as Lesson | undefined) ?? ({ t: "", s: "", k: "lesson", d: "", h: "", p: 0 } as Lesson);
       const e = ov!.edit[id] ?? {};
       const L: Eff = { ...base, series: "", hidden: !!e.hidden, isNew: !!ov!.add[id] && !data!.lessons[id], edited: !!ov!.edit[id] };
-      for (const f of ["t", "s", "k", "h"] as const) if (e[f]) (L as Record<string, unknown>)[f] = e[f];
+      for (const f of ["t", "s", "k", "h", "yt"] as const) if (e[f]) (L as Record<string, unknown>)[f] = e[f];
       L.series = e.series !== undefined ? `${e.series}|${e.sec ?? ""}` : ov!.add[id] ? `${ov!.add[id].series ?? ""}|${ov!.add[id].sec ?? ""}` : (data!.seriesOf[id] ?? "");
       if (L.series === "|") L.series = "";
       return L;
@@ -525,16 +525,18 @@ const Tag = ({ tone, children }: { tone: "new" | "ed" | "hid"; children: React.R
 function EditDialog(c: Ctx & { id: number; onClose: () => void }) {
   const { t, id, eff, data, ov, setOv } = c;
   const L = eff(id);
-  const [v, setV] = useState({ t: L.t, s: L.s, k: L.k, h: L.h, series: L.series, hidden: L.hidden, featured: ov.featured.includes(id) });
+  const [v, setV] = useState({ t: L.t, s: L.s, k: L.k, h: L.h, yt: L.yt ?? "", series: L.series, hidden: L.hidden, featured: ov.featured.includes(id) });
   const save = () => {
     setOv((o) => {
       const n: Overrides = { ...o, edit: { ...o.edit }, add: { ...o.add }, featured: o.featured.filter((x) => x !== id) };
       const [series, sec] = v.series.split("|");
-      if (n.add[id] && !data.lessons[id]) n.add[id] = { ...n.add[id], t: v.t, s: v.s, k: v.k, h: v.h, series: series ?? "", sec: sec ?? "" };
+      if (n.add[id] && !data.lessons[id]) n.add[id] = { ...n.add[id], t: v.t, s: v.s, k: v.k, h: v.h, yt: youtubeId(v.yt) || undefined, series: series ?? "", sec: sec ?? "" };
       else {
         const orig = { ...data.lessons[id], series: data.seriesOf[id] ?? "" };
         const e: Overrides["edit"][string] = {};
         for (const f of ["t", "s", "k", "h"] as const) if (v[f] && v[f] !== orig[f]) (e as Record<string, unknown>)[f] = v[f];
+        const yt = youtubeId(v.yt);
+        if (yt !== (orig.yt ?? "")) e.yt = yt;
         if (v.series !== orig.series) {
           e.series = series ?? "";
           e.sec = sec ?? "";
@@ -599,6 +601,11 @@ function EditDialog(c: Ctx & { id: number; onClose: () => void }) {
               </select>
             </label>
           </div>
+          <label className={field}>
+            {t("fieldYoutube")}
+            <input className={control} value={v.yt} dir="ltr" inputMode="url" placeholder="https://youtu.be/…" onChange={(e) => setV({ ...v, yt: e.target.value })} />
+            {v.yt && !youtubeId(v.yt) ? <small className="text-destructive">✕</small> : null}
+          </label>
           <label className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 font-semibold">
             <span className="flex items-center gap-2">
               <EyeOff className="size-4.5 text-muted-foreground" />

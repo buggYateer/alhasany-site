@@ -18,6 +18,7 @@ export type Item = {
   p: number; // audio parts (0 = Telegram only)
   n?: number; // number inside series
   v?: number; // views
+  yt?: string; // YouTube video id
   sh?: { slug: string; name: string; key: string; tone: number };
   se?: { key: string; title: string; sec: string };
 };
@@ -48,6 +49,7 @@ export function buildLookup(site: Site) {
       p: L.p,
       ...(L.n ? { n: L.n } : {}),
       ...(L.v ? { v: L.v } : {}),
+      ...(L.yt ? { yt: L.yt } : {}),
       ...(sh && sh.key !== "غير_محدد" ? { sh: { slug: sh.slug, name: sh.name, key: sh.key, tone: toneOf(config, sh.key) } } : {}),
       ...(s ? { se: { key: s.se.key, title: s.se.title, sec: s.sec } } : {}),
     };
@@ -136,3 +138,4 @@ export function tabIds(sh: SheikhData, tab: string): { ids: number[]; series?: S
   if (tab === "lesson" || tab === "khutba" || tab === "tilawa" || tab === "other") return { ids: newest(sh[tab]) };
   return { ids: [] };
 }
+
