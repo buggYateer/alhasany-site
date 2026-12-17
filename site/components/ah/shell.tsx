@@ -53,6 +53,14 @@ export function Shell({ cats, counts, channel }: { cats: Cat[]; counts: DrawerCo
   const params = useSearchParams();
   const dark = useDark();
   const install = useSyncExternalStore(subscribeInstall, canInstall, () => false);
+  // the logo from another page: land at the very top of the home page
+  const toTop = useRef(false);
+  useEffect(() => {
+    if (toTop.current && pathname === "/") {
+      toTop.current = false;
+      scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [pathname]);
 
   /* theme-color follows the theme like paintTheme() */
   useEffect(() => {
@@ -160,11 +168,14 @@ export function Shell({ cats, counts, channel }: { cats: Cat[]; counts: DrawerCo
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
               e.preventDefault();
               navStart();
-              scrollTo({ top: 0, behavior: "smooth" });
               if (pathname === "/") {
+                scrollTo({ top: 0, behavior: "smooth" });
                 router.refresh();
                 setTimeout(() => dispatchEvent(new Event(NAV_DONE)), 600);
-              } else router.push("/");
+              } else {
+                toTop.current = true;
+                router.push("/", { scroll: false });
+              }
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
