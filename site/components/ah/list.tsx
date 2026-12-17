@@ -4,7 +4,7 @@
 import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import { usePlayer } from "@/components/player/player-provider";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { BADGE_CLASS, hijriText, ICON_PAUSE, ICON_PLAY, strings, TG_PATH } from "@/lib/ah";
 import type { Item } from "@/lib/library";
 import { readStored } from "@/lib/use-stored";
@@ -45,12 +45,14 @@ export function Row({ it, queue, sheikh, kind }: { it: Item; queue: Item[]; shei
   const pct = useProgress(it);
   const cur = p.current?.id === it.id;
   const play = () => p.play(it, queue);
+  const router = useRouter();
   return (
     <div
       className={`row${cur ? " playing" : ""}`}
       data-id={it.id}
       onClick={(e) => {
-        if (!(e.target as HTMLElement).closest("a, button") && it.p) play();
+        // the play button plays; the rest of the row opens the clip's page
+        if (!(e.target as HTMLElement).closest("a, button")) router.push(`/l/${it.id}`);
       }}
     >
       <button className="play" disabled={!it.p} title={it.p ? undefined : S.tgOnly} aria-label={`${S.play} ${it.t}`} onClick={play}>
@@ -138,11 +140,10 @@ export function Accordion({ id, sections, queue }: { id: string; sections: { t: 
   );
 }
 
-export function LessonCard({ it, queue }: { it: Item; queue: Item[] }) {
-  const p = usePlayer();
+export function LessonCard({ it }: { it: Item; queue?: Item[] }) {
   const S = useS();
   return (
-    <button className="lesson-card" disabled={!it.p} onClick={() => p.play(it, queue)}>
+    <Link className="lesson-card" href={`/l/${it.id}`}>
       <LessonCover it={it} S={S} />
       <div className="sc-body">
         <h3>
@@ -151,7 +152,7 @@ export function LessonCard({ it, queue }: { it: Item; queue: Item[] }) {
         </h3>
         <p>{it.sh?.name ?? ""}</p>
       </div>
-    </button>
+    </Link>
   );
 }
 

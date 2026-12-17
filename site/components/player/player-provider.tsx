@@ -38,7 +38,8 @@ type PlayerApi = PlayerState & {
   seekBy: (s: number) => void;
   seekTo: (fraction: number) => void;
   setSpeed: (s: number) => void;
-  setExpanded: (on: boolean) => void;
+  /** `keepHistory`: the caller already replaced the player's history entry (a link inside the full player). */
+  setExpanded: (on: boolean, keepHistory?: boolean) => void;
   close: () => void;
   audioUrl: (id: number, part: number, parts: number) => string;
   telegramUrl: (id: number) => string;
@@ -164,10 +165,10 @@ export function PlayerProvider({ children, audioBase, channel, siteName, logo }:
   );
 
   // Expanded view takes one step in history, so the Back button minimizes it first.
-  const setExpanded = useCallback((on: boolean) => {
+  const setExpanded = useCallback((on: boolean, keepHistory?: boolean) => {
     const was = ref.current.expanded;
     if (on && !was) history.pushState({ pl: 1 }, "", location.href);
-    if (!on && was && history.state?.pl) {
+    if (!on && was && !keepHistory && history.state?.pl) {
       history.back();
       return;
     }

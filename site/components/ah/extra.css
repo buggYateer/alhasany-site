@@ -58,3 +58,10 @@ html[dir="ltr"] .lp-ep.next small::after{content:" →"}
 .media-tabs button.on{background:var(--navy);color:#fff}
 .media-tabs button.on svg{fill:var(--gold)}
 .lp-media .cover{border-radius:14px}
+
+/* full player slides down when a link inside it opens a page */
+.player.expanded.leaving{animation:plDown .32s cubic-bezier(.4,0,.7,.2) forwards;pointer-events:none}
+@keyframes plDown{to{transform:translateY(100%);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.player.expanded.leaving{animation-duration:.01s}}
+.row{cursor:pointer}
+.feature h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}

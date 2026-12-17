@@ -50,7 +50,9 @@ export default async function Home() {
         </section>
         <article className="feature">
           <small>{S.latestLesson}</small>
-          <h2>{feature.t}</h2>
+          <h2>
+            <Link href={`/l/${feature.id}`}>{feature.t}</Link>
+          </h2>
           <p>
             {feature.sh ? (
               <>

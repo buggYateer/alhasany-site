@@ -3,7 +3,7 @@
 /** The player bar — the markup of #player in web/index.html, driven by PlayerProvider. */
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SPEEDS, usePlayer } from "@/components/player/player-provider";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { fmtTime } from "@/lib/text";
 import { KIND_ICON, TG_PATH, toneClass } from "@/lib/ah";
 import { LessonCover } from "./cover";
@@ -107,9 +107,24 @@ export function AhPlayer() {
   const playing = p.playing;
   const locale = useLocale();
   const share = withLocale(locale, cur ? `/l/${cur.id}` : "/");
+  const router = useRouter();
+  const [leaving, setLeaving] = useState(false);
+  // A link inside the full player: open the page right away and slide the player down over it.
+  const goTo = (e: React.MouseEvent, href: string) => {
+    if (!p.expanded || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (history.state?.pl) router.replace(href);
+    else router.push(href);
+    setLeaving(true);
+    setTimeout(() => {
+      p.setExpanded(false, true);
+      setLeaving(false);
+    }, 320);
+  };
 
   return (
-    <div className={`player${p.expanded ? " expanded" : ""}`} id="player" hidden={!cur}
+    <div className={`player${p.expanded ? " expanded" : ""}${leaving ? " leaving" : ""}`} id="player" hidden={!cur}
       onClick={(e) => {
         if (p.expanded) return;
         const t = e.target as Element;
@@ -147,13 +162,13 @@ export function AhPlayer() {
                 S.fileMissing
               ) : sh ? (
                 <>
-                  <Link href={`/s/${sh.slug}`}>
+                  <Link href={`/s/${sh.slug}`} onClick={(e) => goTo(e, `/s/${sh.slug}`)}>
                     {S.sheikh} {sh.name}
                   </Link>
                   {se ? (
                     <>
                       {" — "}
-                      <Link href={`/s/${sh.slug}/${se.key}`}>{se.title}</Link>
+                      <Link href={`/s/${sh.slug}/${se.key}`} onClick={(e) => goTo(e, `/s/${sh.slug}/${se.key}`)}>{se.title}</Link>
                     </>
                   ) : null}
                 </>
