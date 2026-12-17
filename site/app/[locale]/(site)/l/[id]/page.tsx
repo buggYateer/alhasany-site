@@ -6,7 +6,7 @@ import { LessonCover } from "@/components/ah/cover";
 import { ShareBtn } from "@/components/ah/global";
 import { LessonActions } from "@/components/ah/lesson-actions";
 import { RelatedCards } from "@/components/ah/related";
-import { LessonMedia } from "@/components/ah/video";
+import { CoverPlay, LessonMedia } from "@/components/ah/video";
 import { Link } from "@/i18n/navigation";
 import { BADGE_CLASS, hijriText, strings } from "@/lib/ah";
 import { getLookup, getSite } from "@/lib/data";
@@ -67,9 +67,9 @@ export default async function LessonPage({ params }: PageProps<"/[locale]/l/[id]
       </div>
       <article className="lesson-page">
         <div className="lp-cover">{it.yt ? (
-            <LessonMedia id={it.yt} title={it.t} cover={<LessonCover it={it} S={S} />} L={{ video: S.mediaVideo, audio: S.mediaAudio, watch: S.watchVideo }} />
+            <LessonMedia it={it} cover={<LessonCover it={it} S={S} />} L={{ video: S.mediaVideo, audio: S.mediaAudio, watch: S.watchVideo, listen: S.listen }} />
           ) : (
-            <LessonCover it={it} S={S} />
+            <CoverPlay it={it} cover={<LessonCover it={it} S={S} />} label={S.listen} />
           )}</div>
         <div className="lp-info">
           {S.badge[it.k] ? <span className={`badge-k ${BADGE_CLASS[it.k]}`}>{S.badge[it.k]}</span> : null}

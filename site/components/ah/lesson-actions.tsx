@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { usePlayer } from "@/components/player/player-provider";
 import type { Item } from "@/lib/library";
 import { TgSvg, useS } from "./list";
+import { LISTEN_EVENT } from "./video";
 
 export function LessonActions({ it, share }: { it: Item; share: ReactNode }) {
   const p = usePlayer();
@@ -13,7 +14,13 @@ export function LessonActions({ it, share }: { it: Item; share: ReactNode }) {
     <div className="lp-actions">
       {it.p ? (
         <>
-          <button className="big-play" onClick={() => p.play(it, [it])}>
+          <button
+            className="big-play"
+            onClick={() => {
+              dispatchEvent(new Event(LISTEN_EVENT)); // a video page switches to its «صوت» tab
+              p.play(it, [it]);
+            }}
+          >
             <span className="ms" aria-hidden="true">
               play_arrow
             </span>

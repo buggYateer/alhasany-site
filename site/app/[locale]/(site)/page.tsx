@@ -2,6 +2,7 @@ import { locale as rootLocale } from "next/root-params";
 import { OthersGrid, SecH, SeriesCard, SheikhCards } from "@/components/ah/blocks";
 import { InstallBar } from "@/components/ah/install";
 import { BigPlay, CardRow, List } from "@/components/ah/list";
+import { YtBox } from "@/components/ah/video";
 import { Link } from "@/i18n/navigation";
 import { hijriText, strings } from "@/lib/ah";
 import { siteCats } from "@/lib/ah-server";
@@ -61,6 +62,7 @@ export default async function Home() {
             ) : null}
             {feature.h ? ` — ${hijriText(feature.h, S)}` : ""}
           </p>
+          {feature.yt ? <YtBox id={feature.yt} title={feature.t} label={S.watchVideo} /> : null}
           <BigPlay it={feature} label={S.listenLesson} />
         </article>
       </div>
