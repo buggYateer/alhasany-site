@@ -49,7 +49,13 @@ export function LessonMedia({ id, title, cover, L }: { id: string; title: string
           ) : (
             <button className="yt-face" onClick={startVideo} aria-label={`${L.watch}: ${title}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
+              <img
+                src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+                alt=""
+                loading="lazy"
+                onLoad={(e) => { const i = e.currentTarget; if (i.naturalWidth <= 120) i.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }}
+                onError={(e) => { const i = e.currentTarget; if (!i.src.includes("hqdefault")) i.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }}
+              />
               <span className="yt-play" aria-hidden="true">
                 <svg viewBox="0 0 68 48">
                   <path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00" />
